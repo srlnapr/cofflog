@@ -33,7 +33,7 @@ export function Footer() {
             <ul className="space-y-2.5">
               <li>
                 <Link href="/#masalah" className="hover:text-text transition-colors">
-                  Masalah
+                  Urgensi
                 </Link>
               </li>
               <li>

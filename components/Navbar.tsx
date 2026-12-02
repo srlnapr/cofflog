@@ -5,11 +5,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const NAV_ITEMS = [
-  { id: "masalah", label: "Masalah", href: "/#masalah" },
+  { id: "masalah", label: "Urgensi", href: "/#masalah" },
   { id: "inovasi", label: "Inovasi", href: "/#inovasi" },
   { id: "proses", label: "Cara kerja", href: "/#proses" },
   { id: "dasbor", label: "Dasbor", href: "/#dasbor" },
-  { id: "dampak", label: "Dampak", href: "/#dampak" },
+  { id: "dampak", label: "Kalkulator", href: "/#dampak" },
 ];
 
 export function Navbar() {
