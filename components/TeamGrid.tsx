@@ -9,9 +9,9 @@ export function TeamGrid() {
     >
       <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
         <SectionHeader
-          number="08 · TIM PENGUSUL"
-          title="Pengusul gagasan."
-          subtitle="Tim lintas disiplin yang merancang formulasi bioproses dan sistem pencatatan karbon."
+          number="08 · Tim pengusul"
+          title="Pengusul gagasan"
+          subtitle="Tim lintas disiplin yang merancang formulasi bioproses dan sistem pencatatan karbon"
         />
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">

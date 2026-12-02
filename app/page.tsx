@@ -1,12 +1,12 @@
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
+import { PhLabSection } from "@/components/PhLabSection";
 import { MasalahSection } from "@/components/MasalahSection";
 import { PillarList } from "@/components/PillarList";
 import { ProcessFlow } from "@/components/ProcessFlow";
 import { DashboardPreview } from "@/components/DashboardPreview";
 import { ImpactCalculator } from "@/components/ImpactCalculator";
-import { CostTable } from "@/components/CostTable";
-import { TeamGrid } from "@/components/TeamGrid";
+import { FaqSection } from "@/components/FaqSection";
 import { Footer } from "@/components/Footer";
 
 export default function HomePage() {
@@ -15,13 +15,13 @@ export default function HomePage() {
       <Navbar />
       <main className="flex-1">
         <HeroSection />
+        <PhLabSection />
         <MasalahSection />
         <PillarList />
         <ProcessFlow />
         <DashboardPreview />
         <ImpactCalculator />
-        <CostTable />
-        <TeamGrid />
+        <FaqSection />
       </main>
       <Footer />
     </div>

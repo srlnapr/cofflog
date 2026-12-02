@@ -17,9 +17,9 @@ export function CostTable() {
     <section id="anggaran" className="bg-bg py-24 sm:py-32">
       <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
         <SectionHeader
-          number="07 · ESTIMASI BIAYA SKALA PERCONTOHAN"
-          title="Kebutuhan peralatan dan bahan."
-          subtitle="Rincian kebutuhan teknis untuk satu siklus uji coba skala percontohan (pilot). Angka bersifat indikatif."
+          number="07 · Estimasi biaya skala percontohan"
+          title="Kebutuhan peralatan dan bahan"
+          subtitle="Rincian kebutuhan teknis untuk satu siklus uji coba skala percontohan (pilot), dengan angka indikatif"
         />
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">

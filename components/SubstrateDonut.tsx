@@ -92,14 +92,14 @@ export function SubstrateDonut() {
         </div>
 
         <div className="border-t border-line pt-4">
-          <p className="font-mono text-[11px] uppercase tracking-wider text-text-muted mb-2">
-            Parameter Operasi Bioproses
+          <p className="font-mono text-xs tracking-[0.01em] text-text-muted mb-2">
+            Parameter operasi bioproses
           </p>
-          <div className="grid grid-cols-1 gap-x-6 gap-y-1.5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
             {parameter.map((p) => (
               <div key={p.nama} className="flex justify-between gap-2 text-[13px]">
                 <span className="text-text-muted">{p.nama}</span>
-                <span className="font-mono text-text shrink-0">{p.nilai}</span>
+                <span className="font-mono tabular-nums text-text shrink-0">{p.nilai}</span>
               </div>
             ))}
           </div>

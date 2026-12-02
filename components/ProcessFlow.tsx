@@ -1,144 +1,103 @@
-"use client";
-
-import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { SectionHeader } from "./SectionHeader";
-import { CircularDiagram } from "./CircularDiagram";
+import Image from "next/image";
+import { FadeUp } from "./FadeUp";
 
 const STEPS = [
   {
-    id: 1,
-    code: "TAHAP 01",
-    title: "Segregasi di kedai",
-    short: "Pemilahan kedap udara & pencatatan bobot awal.",
-    detail:
-      "Ampas kopi dikumpulkan langsung di kedai mitra menggunakan wadah kedap udara berkapasitas 20 L agar tidak melapuk dan tidak melepas metana. Setiap setoran ditimbang dan dicatat ke sistem traceability.",
-    spec: "Wadah kedap udara 20 L · Timbangan digital",
+    num: 1,
+    title: "Pisahkan di kedai",
+    desc: "Ampas ditampung di wadah kedap udara, ditimbang, lalu dicatat.",
+    img: "/images/inovasi-timbang.jpg",
+    alt: "Petugas menimbang wadah kedap udara 20 liter berisi ampas kopi di kedai mitra",
   },
   {
-    id: 2,
-    code: "TAHAP 02",
-    title: "Pra-perlakuan dan sterilisasi",
-    short: "Penyetelan kadar air 60–65%, pH 6,2–6,8, dan sterilisasi.",
-    detail:
-      "Penyetelan kadar air 60–65%, penambahan CaCO₃ untuk menaikkan pH ke rentang 6,2–6,8, pencampuran formula 60:25:13:2 (serbuk gergaji, ampas kopi, dedak halus, kapur), lalu sterilisasi menggunakan autoclave/steamer pada suhu 100–121 °C.",
-    spec: "pH 6,2–6,8 · Suhu 100–121 °C",
+    num: 2,
+    title: "Stabilkan dan sterilkan",
+    desc: "Kadar air disetel, CaCO₃ ditambahkan, campuran 60:25:13:2 disterilkan pada 100–121 °C.",
+    img: "/images/proses-sterilisasi.jpg",
+    alt: "Pengukuran pH substrat campuran serbuk gergaji dan ampas kopi dengan CaCO₃",
   },
   {
-    id: 3,
-    code: "TAHAP 03",
+    num: 3,
     title: "Inkubasi miselium",
-    short: "Inokulasi bibit Pleurotus ostreatus hingga panen.",
-    detail:
-      "Inokulasi bibit F2 Pleurotus ostreatus ke dalam baglog steril secara aseptis, dilanjutkan inkubasi hingga miselium putih memenuhi seluruh media, lalu panen jamur tiram sebanyak 3–4 kali siklus.",
-    spec: "Bibit F2 · 3–4 kali panen",
+    desc: "Bibit jamur tiram diinokulasi hingga baglog penuh, lalu dipanen 3–4 kali.",
+    img: "/images/proses-inkubasi.jpg",
+    alt: "Deretan baglog jamur tiram berkoloni miselium putih di rak inkubasi",
   },
   {
-    id: 4,
-    code: "TAHAP 04",
-    title: "Pengomposan SMS",
-    short: "Konversi baglog bekas menjadi pupuk organik kaya humat.",
-    detail:
-      "Baglog bekas panen (Spent Mushroom Substrate) dibongkar dan dikomposkan secara aerobik menjadi pupuk organik kaya senyawa humat untuk budidaya hortikultura.",
-    spec: "Kompos aerobik · Pupuk hortikultura",
+    num: 4,
+    title: "Komposkan sisa baglog",
+    desc: "Baglog bekas diurai secara aerobik menjadi pupuk organik kaya humat.",
+    img: "/images/inovasi-kompos.jpg",
+    alt: "Kompos organik kaya humat hasil pengomposan baglog bekas jamur tiram",
   },
 ];
 
 export function ProcessFlow() {
-  const [selectedId, setSelectedId] = useState<number>(1);
-  const prefersReduced = useReducedMotion();
-  const activeStep = STEPS.find((s) => s.id === selectedId) ?? STEPS[0];
-
   return (
-    <section
-      id="cara-kerja"
-      className="bg-bg-soft border-y border-line py-24 sm:py-32"
-    >
-      <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
-        <SectionHeader
-          number="04 · CARA KERJA SISTEM"
-          title="Empat tahap, satu siklus tertutup."
-          subtitle="Klik setiap tahap di bawah untuk melihat spesifikasi proses dan parameter kontrol."
-        />
+    <section id="proses" className="py-16 sm:py-20">
+      <div className="mx-auto max-w-[1140px] px-6">
+        <FadeUp className="max-w-[640px] mb-14">
+          <h2 className="font-serif text-[32px] sm:text-[48px] font-normal leading-[1.08] tracking-[-0.02em] text-text">
+            Empat tahap, dari kedai sampai kebun.
+          </h2>
+        </FadeUp>
 
-        {/* Flow line + 4 steps */}
-        <div className="relative">
-          {/* Animated horizontal connecting line on desktop */}
-          <div
-            className="hidden lg:block absolute top-7 left-[12%] right-[12%] h-[1px] bg-line"
-            aria-hidden="true"
-          >
-            <motion.div
-              className="h-full bg-accent origin-left"
-              initial={prefersReduced ? { scaleX: 1 } : { scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.7, ease: "easeOut" }}
-            />
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map((step) => {
-              const isSelected = step.id === selectedId;
-              return (
-                <button
-                  key={step.id}
-                  type="button"
-                  onClick={() => setSelectedId(step.id)}
-                  aria-expanded={isSelected}
-                  className={`relative text-left rounded-[8px] border p-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-                    isSelected
-                      ? "border-accent bg-bg shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
-                      : "border-line bg-bg hover:border-text-muted"
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span
-                      className={`font-mono text-xs px-2 py-0.5 rounded-[4px] ${
-                        isSelected
-                          ? "bg-accent text-white"
-                          : "bg-bg-soft text-text-muted"
-                      }`}
-                    >
-                      {step.code}
-                    </span>
-                    <span className="font-mono text-xs text-text-muted">
-                      {isSelected ? "Aktif" : "Detail →"}
-                    </span>
-                  </div>
-                  <h3 className="mt-4 font-serif text-xl text-text">
-                    {step.title}
-                  </h3>
-                  <p className="mt-1.5 text-[14px] leading-relaxed text-text-muted">
-                    {step.short}
-                  </p>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Detail panel */}
-        <div className="mt-6 rounded-[8px] border border-line bg-bg p-6 sm:p-8">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-4">
-            <div>
-              <span className="font-mono text-xs text-accent">
-                {activeStep.code}
+        {/* 4 numbered steps */}
+        <div className="grid grid-cols-1 lg:grid-cols-4 border-l-2 lg:border-l-0 lg:border-t-2 border-text">
+          {STEPS.map((step, idx) => (
+            <FadeUp
+              key={step.num}
+              delay={idx * 0.06}
+              className="relative pl-8 pb-8 lg:pl-0 lg:pt-7 lg:pr-6 lg:pb-2"
+            >
+              <span
+                aria-hidden="true"
+                className="absolute left-[-17px] top-0 lg:left-0 lg:-top-[17px] grid h-8 w-8 place-items-center rounded-full bg-text text-bg font-semibold text-sm tabular-nums"
+              >
+                {step.num}
               </span>
-              <h4 className="font-serif text-2xl text-text mt-1">
-                {activeStep.title}
-              </h4>
-            </div>
-            <span className="font-mono text-xs rounded-[4px] bg-accent-soft px-2.5 py-1 text-accent">
-              {activeStep.spec}
-            </span>
-          </div>
-          <p className="mt-4 text-[16px] leading-[1.7] text-text-muted max-w-3xl">
-            {activeStep.detail}
-          </p>
+
+              <div className="relative mb-2 aspect-[4/3] rounded-2xl border border-line overflow-hidden">
+                <Image
+                  src={step.img}
+                  alt={step.alt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 25vw"
+                  className="object-cover"
+                />
+              </div>
+
+              <h3 className="mt-3.5 mb-2 font-serif text-[22px] text-text">
+                {step.title}
+              </h3>
+              <p className="text-[15.5px] leading-relaxed text-text-muted">
+                {step.desc}
+              </p>
+            </FadeUp>
+          ))}
         </div>
 
-        <CircularDiagram />
+        {/* Closed-loop callout */}
+        <FadeUp delay={0.1}>
+          <div className="mt-14 rounded-[18px] bg-accent-soft px-6 py-5 flex items-center gap-4">
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              className="shrink-0 text-accent"
+              aria-hidden="true"
+            >
+              <path d="M20 12a8 8 0 1 1-3-6.2M20 4v4h-4" />
+            </svg>
+            <p className="text-text">
+              Kompos kembali ke pertanian, tempat bahan baku media tanam tumbuh.
+              Siklus tertutup, bukan garis lurus menuju TPA.
+            </p>
+          </div>
+        </FadeUp>
       </div>
     </section>
   );

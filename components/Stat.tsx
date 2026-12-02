@@ -65,12 +65,12 @@ export function Stat({
 
   return (
     <div ref={ref}>
-      <p className={`font-mono text-2xl sm:text-3xl font-medium tracking-tight ${colorClass}`}>
+      <p className={`font-mono tabular-nums text-2xl sm:text-3xl font-medium tracking-tight ${colorClass}`}>
         {prefix}
         {formatted}
         {suffix}
       </p>
-      <p className="mt-1.5 text-[13px] leading-snug text-text-muted">{label}</p>
+      <p className="mt-2 text-[13px] leading-snug text-text-muted">{label}</p>
     </div>
   );
 }

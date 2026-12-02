@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, DM_Sans, JetBrains_Mono } from "next/font/google";
+import { Newsreader, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const instrumentSerif = Instrument_Serif({
-  weight: ["400"],
-  style: ["normal", "italic"],
+const newsreader = Newsreader({
   subsets: ["latin"],
-  variable: "--font-instrument-serif",
+  style: ["normal", "italic"],
+  variable: "--font-newsreader",
 });
 
-const dmSans = DM_Sans({
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
+  variable: "--font-instrument-sans",
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -20,9 +19,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "COFFLOG — Rekayasa Biokonversi Limbah Ampas Kopi Berbasis Sistem Zero-Methane",
+  title: "COFFLOG: dari ampas kopi menjadi substrat",
   description:
-    "Showcase gagasan inovasi EcoFest FMIPA UI: mengubah ampas kopi kedai menjadi substrat baglog jamur tiram (Pleurotus ostreatus) dan kompos organik dengan Waste Traceability System.",
+    "COFFLOG menstabilkan ampas kopi kedai, meraciknya menjadi substrat jamur tiram, lalu mengomposkan baglog bekasnya. Setiap kilogram dicatat agar emisi metana yang dicegah bisa dihitung.",
 };
 
 export default function RootLayout({
@@ -33,7 +32,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${instrumentSerif.variable} ${dmSans.variable} ${jetbrainsMono.variable} h-full`}
+      className={`${newsreader.variable} ${instrumentSans.variable} ${jetbrainsMono.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-bg text-text font-sans antialiased selection:bg-accent-soft selection:text-accent">
         {children}

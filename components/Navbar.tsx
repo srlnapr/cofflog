@@ -7,10 +7,9 @@ import { useEffect, useState } from "react";
 const NAV_ITEMS = [
   { id: "masalah", label: "Masalah", href: "/#masalah" },
   { id: "inovasi", label: "Inovasi", href: "/#inovasi" },
-  { id: "cara-kerja", label: "Cara Kerja", href: "/#cara-kerja" },
+  { id: "proses", label: "Cara kerja", href: "/#proses" },
   { id: "dasbor", label: "Dasbor", href: "/#dasbor" },
   { id: "dampak", label: "Dampak", href: "/#dampak" },
-  { id: "anggaran", label: "Anggaran", href: "/#anggaran" },
 ];
 
 export function Navbar() {
@@ -50,12 +49,20 @@ export function Navbar() {
   const currentActiveId = pathname !== "/" ? "dasbor" : activeId;
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-bg border-b border-line">
-      <div className="mx-auto flex h-16 max-w-[1120px] items-center justify-between px-5 sm:px-8">
+    <header className="sticky top-0 z-40 w-full bg-bg/90 backdrop-blur-md border-b border-line">
+      <div className="mx-auto flex h-16 max-w-[1140px] items-center justify-between px-6">
         <Link
           href="/"
-          className="font-serif text-2xl tracking-[-0.02em] text-text hover:text-accent transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="font-serif text-2xl font-medium text-text flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
+          {/* Coffee bean mark */}
+          <span
+            aria-hidden="true"
+            className="relative block h-5 w-3.5 bg-coffee"
+            style={{ borderRadius: "50% 50% 50% 50% / 60% 60% 40% 40%" }}
+          >
+            <span className="absolute left-1/2 top-[3px] bottom-[3px] w-[1.5px] -translate-x-1/2 rotate-8 bg-bg" />
+          </span>
           COFFLOG
         </Link>
 
@@ -66,9 +73,9 @@ export function Navbar() {
               <Link
                 key={item.id}
                 href={item.href}
-                className={`text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
+                className={`text-[15px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
                   isActive
-                    ? "text-accent font-medium"
+                    ? "text-text font-medium"
                     : "text-text-muted hover:text-text"
                 }`}
               >
@@ -81,9 +88,9 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           <Link
             href="/dasbor"
-            className="inline-flex items-center justify-center rounded-[6px] border border-accent px-3.5 py-1.5 text-sm font-medium text-accent transition-colors hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex items-center justify-center rounded-full bg-accent border border-accent px-5 py-2.5 text-[14px] font-semibold text-white transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            Lihat Prototipe
+            Lihat prototipe
           </Link>
 
           <button
@@ -91,7 +98,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Tutup menu" : "Buka menu"}
-            className="inline-flex md:hidden items-center justify-center rounded-[6px] border border-line p-2 text-text hover:bg-bg-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex md:hidden items-center justify-center rounded-full border border-line p-2 text-text hover:bg-bg-soft"
           >
             <svg
               width="18"
@@ -123,7 +130,7 @@ export function Navbar() {
       {mobileOpen && (
         <nav
           aria-label="Navigasi seluler"
-          className="md:hidden border-t border-line bg-bg px-5 py-4"
+          className="md:hidden border-t border-line bg-bg px-6 py-4"
         >
           <ul className="flex flex-col gap-3">
             {NAV_ITEMS.map((item) => {

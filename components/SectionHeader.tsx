@@ -8,7 +8,7 @@ interface SectionHeaderProps {
 export function SectionHeader({ number, title, subtitle, id }: SectionHeaderProps) {
   return (
     <div className="mb-10 sm:mb-12">
-      <p className="font-mono text-xs tracking-[0.12em] uppercase text-accent mb-3">
+      <p className="font-mono text-xs tracking-[0.01em] text-accent mb-3">
         {number}
       </p>
       <h2
@@ -18,7 +18,7 @@ export function SectionHeader({ number, title, subtitle, id }: SectionHeaderProp
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-3 max-w-2xl text-[17px] leading-[1.65] text-text-muted">
+        <p className="mt-3 max-w-2xl text-[16px] leading-[1.65] text-text-muted">
           {subtitle}
         </p>
       )}

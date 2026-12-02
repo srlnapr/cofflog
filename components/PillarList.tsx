@@ -1,78 +1,109 @@
+import Image from "next/image";
 import { FadeUp } from "./FadeUp";
-import { SectionHeader } from "./SectionHeader";
-import { SubstrateDonut } from "./SubstrateDonut";
-
-const PILLARS = [
-  {
-    num: "01",
-    title: "Pra-perlakuan dan stabilisasi ampas kopi.",
-    desc: "Kadar air disetel ke 60–65% dan ditambah kalsium karbonat (CaCO₃) untuk menyangga keasaman alami ampas kopi sehingga menekan risiko kontaminasi kapang kompetitor.",
-    metric: "pH 5,2–5,8 → 6,2–6,8",
-  },
-  {
-    num: "02",
-    title: "Formulasi rasio C/N optimal.",
-    desc: "Pencampuran terukur serbuk gergaji 60%, ampas kopi terstabilisasi 25%, dedak halus 13%, dan kapur pertanian 2% menghasilkan rasio karbon-nitrogen ideal (C/N 25:1–30:1).",
-    metric: "kolonisasi miselium hingga 15% lebih cepat",
-    hasDonut: true,
-  },
-  {
-    num: "03",
-    title: "Sirkular ganda (cradle-to-cradle).",
-    desc: "Setelah 3–4 kali siklus panen jamur tiram, baglog bekas atau Spent Mushroom Substrate (SMS) dikomposkan secara aerobik menjadi pupuk organik kaya humat untuk hortikultura.",
-    metric: "3–4 panen → kompos",
-  },
-  {
-    num: "04",
-    title: "Sistem pelacakan jejak karbon.",
-    desc: "Prototipe web Waste Traceability System mencatat volume ampas terverifikasi dari tiap kedai mitra dan mengonversinya secara otomatis menjadi estimasi reduksi emisi metana.",
-    metric: "kg ampas → kg CO₂e",
-  },
-];
 
 export function PillarList() {
   return (
-    <section id="inovasi" className="bg-bg py-24 sm:py-32">
-      <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
-        <SectionHeader
-          number="03 · INOVASI"
-          title="Empat pilar teknis."
-          subtitle="Pendekatan bioproses dan pencatatan terukur untuk mengubah limbah asam menjadi media tanam produktif."
-        />
+    <section id="inovasi" className="bg-bg pt-4 pb-16 sm:pb-20">
+      <div className="mx-auto max-w-[1140px] px-6">
+        <FadeUp className="max-w-[640px] mb-14">
+          <h2 className="font-serif text-[32px] sm:text-[48px] font-normal leading-[1.08] tracking-[-0.02em] text-text">
+            Empat hal teknis yang membuat ampas kopi layak dipakai.
+          </h2>
+        </FadeUp>
 
-        <div className="divide-y divide-line border-y border-line">
-          {PILLARS.map((pillar, index) => (
-            <FadeUp key={pillar.num} delay={index * 0.04}>
-              <div className="py-8 sm:py-10">
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-baseline">
-                  <div className="md:col-span-1">
-                    <span className="font-mono text-sm text-accent">
-                      {pillar.num}
-                    </span>
-                  </div>
-                  <div className="md:col-span-7">
-                    <h3 className="font-serif text-2xl sm:text-[28px] leading-[1.2] text-text">
-                      {pillar.title}
-                    </h3>
-                    <p className="mt-3 text-[16px] leading-[1.65] text-text-muted">
-                      {pillar.desc}
-                    </p>
-                  </div>
-                  <div className="md:col-span-4 md:text-right">
-                    <span className="inline-block rounded-[6px] bg-accent-soft px-3 py-1.5 font-mono text-xs sm:text-sm font-medium text-accent">
-                      {pillar.metric}
-                    </span>
-                  </div>
-                </div>
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-6">
+          {/* b1: 4 cols */}
+          <FadeUp delay={0.04} className="lg:col-span-4 rounded-[22px] border border-line bg-bg-soft p-7 flex flex-col gap-3.5">
+            <h3 className="font-serif text-2xl text-text">
+              Substrat dengan rasio C/N 25:1–30:1
+            </h3>
+            <p className="text-base text-text-muted">
+              Komposisi terukur untuk mempercepat kolonisasi miselium{" "}
+              <em className="italic">Pleurotus ostreatus</em> hingga 15%.
+            </p>
 
-                {pillar.hasDonut && (
-                  <div className="md:pl-[8.333333%]">
-                    <SubstrateDonut />
-                  </div>
-                )}
+            {/* Stacked composition bar */}
+            <div className="mt-auto flex h-11 rounded-xl overflow-hidden text-[13px] font-semibold">
+              <div
+                className="flex items-center pl-3 text-white whitespace-nowrap overflow-hidden"
+                style={{ width: "60%", backgroundColor: "var(--coffee)" }}
+              >
+                Serbuk gergaji 60%
               </div>
-            </FadeUp>
-          ))}
+              <div
+                className="flex items-center pl-2.5 text-white whitespace-nowrap overflow-hidden"
+                style={{ width: "25%", backgroundColor: "var(--accent)" }}
+              >
+                Ampas 25%
+              </div>
+              <div
+                className="flex items-center pl-2 text-text whitespace-nowrap overflow-hidden"
+                style={{ width: "13%", backgroundColor: "var(--accent-soft)" }}
+              >
+                13%
+              </div>
+              <div
+                style={{ width: "2%", backgroundColor: "var(--text)" }}
+                title="Kapur pertanian 2%"
+              />
+            </div>
+
+            <small className="text-xs text-text-muted">
+              Dedak halus 13% dan kapur pertanian 2% melengkapi campuran.
+            </small>
+          </FadeUp>
+
+          {/* b2: 2 cols */}
+          <FadeUp delay={0.08} className="lg:col-span-2 rounded-[22px] border border-accent bg-accent text-white p-7 flex flex-col gap-3.5">
+            <div className="font-serif text-[52px] font-normal leading-none tracking-[-0.03em] tabular-nums">
+              6,2–6,8
+            </div>
+            <h3 className="font-serif text-2xl text-white">
+              pH netral lewat CaCO₃
+            </h3>
+            <p className="text-base text-white/85">
+              Dari asam 5,2–5,8, dengan kadar air disetel 60–65%.
+            </p>
+          </FadeUp>
+
+          {/* b3: 3 cols */}
+          <FadeUp delay={0.12} className="lg:col-span-3 rounded-[22px] border border-line bg-bg-soft p-7 flex flex-col gap-3.5">
+            <div className="relative aspect-video rounded-2xl border border-line overflow-hidden">
+              <Image
+                src="/images/inovasi-kompos.jpg"
+                alt="Kompos organik kaya humat dari baglog bekas jamur tiram"
+                fill
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                className="object-cover"
+              />
+            </div>
+            <h3 className="font-serif text-2xl text-text">Siklus ganda</h3>
+            <p className="text-base text-text-muted">
+              Setelah 3–4 kali panen, baglog bekas dikomposkan aerobik menjadi
+              pupuk kaya humat untuk hortikultura. Tidak ada yang berakhir di
+              TPA.
+            </p>
+          </FadeUp>
+
+          {/* b4: 3 cols */}
+          <FadeUp delay={0.16} className="lg:col-span-3 rounded-[22px] border border-line bg-bg-soft p-7 flex flex-col gap-3.5">
+            <div className="relative aspect-video rounded-2xl border border-line overflow-hidden">
+              <Image
+                src="/images/inovasi-timbang.jpg"
+                alt="Petugas menimbang wadah kedap udara berisi ampas kopi di kedai mitra"
+                fill
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                className="object-cover"
+              />
+            </div>
+            <h3 className="font-serif text-2xl text-text">
+              Pelacakan jejak karbon
+            </h3>
+            <p className="text-base text-text-muted">
+              Prototipe web mencatat volume ampas terverifikasi dari tiap kedai
+              dan mengubahnya menjadi estimasi emisi yang dicegah.
+            </p>
+          </FadeUp>
         </div>
       </div>
     </section>
