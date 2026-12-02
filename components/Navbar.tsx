@@ -15,10 +15,23 @@ const NAV_ITEMS = [
 export function Navbar() {
   const pathname = usePathname();
   const [activeId, setActiveId] = useState<string>("");
+  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const isHome = pathname === "/";
+  const overHero = isHome && !scrolled;
+
   useEffect(() => {
-    if (pathname !== "/") return;
+    const onScroll = () => {
+      setScrolled(window.scrollY > 36);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!isHome) return;
 
     const sectionIds = NAV_ITEMS.map((item) => item.id);
     const elements = sectionIds
@@ -44,24 +57,42 @@ export function Navbar() {
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [pathname]);
+  }, [isHome]);
 
-  const currentActiveId = pathname !== "/" ? "dasbor" : activeId;
+  const currentActiveId = !isHome ? "dasbor" : activeId;
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-bg/90 backdrop-blur-md border-b border-line">
+    <header
+      className={`${
+        isHome ? "fixed top-0 left-0 right-0" : "sticky top-0"
+      } z-40 w-full transition-colors duration-200 ${
+        overHero
+          ? "bg-transparent border-b border-white/10"
+          : "bg-bg/95 backdrop-blur-md border-b border-line"
+      }`}
+    >
       <div className="mx-auto flex h-16 max-w-[1140px] items-center justify-between px-6">
         <Link
           href="/"
-          className="font-serif text-2xl font-medium text-text flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className={`font-serif text-[22px] font-medium flex items-center gap-2 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 ${
+            overHero
+              ? "text-white focus-visible:outline-[#D4EC7A]"
+              : "text-text focus-visible:outline-accent"
+          }`}
         >
           {/* Coffee bean mark */}
           <span
             aria-hidden="true"
-            className="relative block h-5 w-3.5 bg-coffee"
+            className={`relative block h-4.5 w-3 transition-colors duration-200 ${
+              overHero ? "bg-[#D4EC7A]" : "bg-coffee"
+            }`}
             style={{ borderRadius: "50% 50% 50% 50% / 60% 60% 40% 40%" }}
           >
-            <span className="absolute left-1/2 top-[3px] bottom-[3px] w-[1.5px] -translate-x-1/2 rotate-8 bg-bg" />
+            <span
+              className={`absolute left-1/2 top-[3px] bottom-[3px] w-[1.5px] -translate-x-1/2 rotate-8 transition-colors duration-200 ${
+                overHero ? "bg-[#1B4533]" : "bg-bg"
+              }`}
+            />
           </span>
           COFFLOG
         </Link>
@@ -73,10 +104,14 @@ export function Navbar() {
               <Link
                 key={item.id}
                 href={item.href}
-                className={`text-[15px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
-                  isActive
-                    ? "text-text font-medium"
-                    : "text-text-muted hover:text-text"
+                className={`text-[14px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 ${
+                  overHero
+                    ? isActive
+                      ? "text-white font-medium focus-visible:outline-[#D4EC7A]"
+                      : "text-white/75 hover:text-white focus-visible:outline-[#D4EC7A]"
+                    : isActive
+                    ? "text-text font-medium focus-visible:outline-accent"
+                    : "text-text-muted hover:text-text focus-visible:outline-accent"
                 }`}
               >
                 {item.label}
@@ -88,7 +123,11 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           <Link
             href="/dasbor"
-            className="inline-flex items-center justify-center rounded-full bg-accent border border-accent px-5 py-2.5 text-[14px] font-semibold text-white transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className={`inline-flex h-9 items-center justify-center rounded-full px-4 text-[13px] font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 ${
+              overHero
+                ? "bg-[#D4EC7A] text-[#16301F] hover:opacity-90 focus-visible:outline-[#D4EC7A]"
+                : "bg-accent text-white hover:opacity-90 focus-visible:outline-accent"
+            }`}
           >
             Lihat prototipe
           </Link>
@@ -98,11 +137,15 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Tutup menu" : "Buka menu"}
-            className="inline-flex md:hidden items-center justify-center rounded-full border border-line p-2 text-text hover:bg-bg-soft"
+            className={`inline-flex md:hidden items-center justify-center rounded-full border p-2 transition-colors ${
+              overHero
+                ? "border-white/25 text-white hover:bg-white/10"
+                : "border-line text-text hover:bg-bg-soft"
+            }`}
           >
             <svg
-              width="18"
-              height="18"
+              width="16"
+              height="16"
               viewBox="0 0 18 18"
               fill="none"
               stroke="currentColor"
@@ -130,7 +173,11 @@ export function Navbar() {
       {mobileOpen && (
         <nav
           aria-label="Navigasi seluler"
-          className="md:hidden border-t border-line bg-bg px-6 py-4"
+          className={`md:hidden border-t px-6 py-4 ${
+            overHero
+              ? "border-white/15 bg-[#1B4533]/95 backdrop-blur-md text-white"
+              : "border-line bg-bg text-text"
+          }`}
         >
           <ul className="flex flex-col gap-3">
             {NAV_ITEMS.map((item) => {
@@ -141,7 +188,13 @@ export function Navbar() {
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
                     className={`block py-1 text-base ${
-                      isActive ? "text-accent font-medium" : "text-text-muted"
+                      overHero
+                        ? isActive
+                          ? "text-[#D4EC7A] font-medium"
+                          : "text-white/80"
+                        : isActive
+                        ? "text-accent font-medium"
+                        : "text-text-muted"
                     }`}
                   >
                     {item.label}

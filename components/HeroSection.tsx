@@ -12,7 +12,7 @@ export function HeroSection() {
   return (
     <header
       id="top"
-      className="relative w-full min-h-[calc(100svh-64px)] flex flex-col justify-between overflow-hidden"
+      className="relative w-full min-h-svh flex flex-col justify-between overflow-hidden pt-16"
       style={{
         background:
           "radial-gradient(70% 70% at 78% 12%, #4F9270 0%, transparent 62%), linear-gradient(180deg, #1B4533 0%, #245A43 58%, #FFFFFF 100%)",
